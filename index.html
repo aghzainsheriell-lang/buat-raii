@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>buat rai 💛</title>
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(180deg,#fff1a8,#ffe66d,#ffd166);
+  font-family:"Comic Sans MS", cursive;
+  overflow:hidden;
+}
+
+/* center */
+.center{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* AMPL0P */
+.envelope{
+  width:320px;
+  height:200px;
+  background:#ffd166;
+  border-radius:12px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.envelope::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#ffb703;
+  clip-path:polygon(0 0,100% 0,50% 50%);
+  transform-origin:top;
+  transition:.9s;
+}
+
+.envelope.open::before{
+  transform:rotateX(180deg);
+}
+
+.label{
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  text-align:center;
+  font-size:22px;
+  color:#5a4300;
+}
+
+/* SURAT */
+.letter{
+  position:absolute;
+  inset:20px;
+  background:white;
+  border-radius:18px;
+  padding:25px;
+  text-align:center;
+  display:none;
+  animation:pop 1s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+#text{
+  font-size:20px;
+  color:#4a3f00;
+}
+
+/* MOBIL */
+.car{
+  position:fixed;
+  bottom:30px;
+  left:-30%;
+  font-size:50px;
+  animation:drive 10s linear infinite;
+}
+
+@keyframes drive{
+  to{left:110%}
+}
+
+/* HUJAN HATI */
+.heart{
+  position:fixed;
+  top:-10px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+  <div class="envelope" onclick="openEnvelope()" id="env">
+    <div class="label">📩 klik amplop 💛</div>
+
+    <div class="letter" id="letter">
+      <div id="text"></div>
+    </div>
+  </div>
+</div>
+
+<div class="car">🚗💨</div>
+
+<script>
+const slides=[
+"hai raisha kamila 💛",
+"",
+"ini eying.",
+"",
+"eying bikin web kecil ini",
+"khusus buat kamu.",
+"",
+"rai...",
+"kalau kamu capek hari ini,",
+"kalau kamu lagi sedih,",
+"",
+"eying mau kamu tau,",
+"kamu itu berharga.",
+"kamu itu berarti.",
+"",
+"eying emang belum sempurna.",
+"tapi eying selalu usahain",
+"yang terbaik buat kamu.",
+"",
+"rai...",
+"makasih ya udah bertahan sejauh ini.",
+"",
+"i love you more than myself,",
+"sayang 🤍"
+];
+
+let i=0,j=0;
+const speed=45;
+const textEl=document.getElementById("text");
+
+function typeText(){
+  if(j<slides[i].length){
+    textEl.innerHTML+=slides[i].charAt(j);
+    j++;
+    setTimeout(typeText,speed);
+  }else{
+    setTimeout(()=>{
+      i++;
+      if(i<slides.length){
+        textEl.innerHTML+="<br>";
+        j=0;
+        typeText();
+      }
+    },1200);
+  }
+}
+
+function openEnvelope(){
+  document.getElementById("env").classList.add("open");
+  document.getElementById("letter").style.display="block";
+  typeText();
+}
+
+/* hujan hati */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💛";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*26)+"px";
+  h.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},250);
+</script>
+
+</body>
+</html>
